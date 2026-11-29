@@ -56,7 +56,8 @@ public class ResourcePoolTest {
 
     @Test
     public void testRefillsResourceMarket() {
-        pool = new ResourcePool(List.of(Resource.OIL, Resource.OIL), Set.of());
+        pool = new ResourcePool(List.of(Resource.OIL, Resource.OIL));
+        assertFalse(pool.canTakeResourcesFromStorageSpace(List.of(Resource.OIL)));
         Map<Resource, Integer> nothing = Map.of(Resource.COAL, 0, Resource.OIL, 0, Resource.GARBAGE, 0,
                 Resource.URANIUM, 0);
         Map<Resource, Integer> oneOil = Map.of(Resource.COAL, 0, Resource.OIL, 1, Resource.GARBAGE, 0,

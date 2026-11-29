@@ -29,6 +29,11 @@ public final class ResourcePool implements InterfaceResourcePoolResourceMarket {
         this.storageResources.addAll(storageResources);
     }
 
+    // Supply without a storage space (Germany map).
+    public ResourcePool(final List<Resource> startingSupply) {
+        this(startingSupply, Set.of());
+    }
+
     @Override
     public boolean canTakeResourcesFromStorageSpace(final List<Resource> resources) {
         Map<Resource, Integer> wanted = count(resources);
